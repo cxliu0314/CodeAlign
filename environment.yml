@@ -1,4 +1,4 @@
-name: codealign-opv2v
+name: codealign
 channels:
   - pytorch
   - conda-forge
@@ -13,3 +13,4 @@ dependencies:
   - pip=24.0
   - setuptools=60.2.0
   - wheel=0.42.0
+  - cmake

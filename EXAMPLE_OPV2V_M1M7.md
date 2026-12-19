@@ -13,10 +13,9 @@ curl -fL https://huggingface.co/cxliu0314/CodeAlign-OPV2V-m1m7-FCF-v1/resolve/ma
 
 ## Inference
 
-Install the [environment](examples/opv2v_m1_m7/ENVIRONMENT.md) and prepare OPV2V with camera/depth data.
+Install the [shared CodeAlign environment](ENVIRONMENT.md) and prepare OPV2V with camera/depth data, including `additional-001.zip`. Pass the directory containing `test/` as `--data-root`.
 
 ```bash
-python opencood/utils/setup.py build_ext --inplace
 CUDA_VISIBLE_DEVICES=0 bash examples/opv2v_m1_m7/run_inference.sh \
   --data-root /path/to/OPV2V --max-samples 4
 ```

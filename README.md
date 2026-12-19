@@ -14,7 +14,9 @@ This paper studies **modality isolation**, a heterogeneous collaborative percept
 
 ## Environment
 
-This repository follows the environment setup of [HEAL](https://github.com/yifanlu0227/HEAL). Please refer to the HEAL installation instructions for dependency installation, CUDA/PyTorch setup, and OpenCOOD-style package setup.
+Use the [CodeAlign environment setup](ENVIRONMENT.md) for training and evaluation on **OPV2V** and **DAIR-V2X-C**, including the pretrained m1+m7 example. The shared configuration is [`environment.yml`](environment.yml) plus [`requirements.txt`](requirements.txt).
+
+The reference stack uses Python 3.7.12, PyTorch 1.10.1 (CUDA 11.3), and spconv 2.3.6. [HEAL](https://github.com/yifanlu0227/HEAL) is the upstream codebase and a useful reference, but its installation recipe is not a second supported CodeAlign environment. If you already have a HEAL environment, keep it separate rather than replacing its packages in place.
 
 ## Pretrained OPV2V Example
 
@@ -168,7 +170,7 @@ Stage 2: feature-code-feature translation
 
 ## Inference
 
-Fixed-order heterogeneous inference, used for the main OPV2V/DAIR-V2X tables:
+Fixed-order heterogeneous inference for CodeAlign. The command below uses the OPV2V range; for CodeAlign's DAIR-V2X-C rows, use `--range 102.4,51.2` and the DAIR-V2X-C checkpoint/configuration.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python opencood/tools/inference_heter_in_order.py \
